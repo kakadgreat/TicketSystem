@@ -1,0 +1,83 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maintenance Ticket</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="/app.js"></script>
+</head>
+<body class="bg-gray-50 text-gray-900">
+  <div class="max-w-6xl mx-auto p-4">
+    <header class="flex items-center gap-3 mb-6">
+      <div class="w-10 h-10 rounded-full bg-indigo-600"></div>
+      <h1 class="text-2xl font-semibold">Maintenance</h1>
+      <a href="/admin.html" class="ml-auto text-sm text-indigo-600 hover:underline">Admin</a>
+    </header>
+
+    <form id="ticketForm" class="bg-white rounded-2xl shadow p-6 space-y-6">
+      <div>
+        <label class="block text-sm font-medium mb-1">Ticket Title <span class="text-rose-600">*</span></label>
+        <input required name="title" class="w-full rounded-xl border-gray-300 focus:ring-indigo-500 focus:border-indigo-500" placeholder="Enter Ticket Title" />
+        <p class="text-xs text-rose-600 mt-1 hidden" id="titleReq">Required Field</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div>
+          <label class="block text-sm font-medium mb-1">Property <span class="text-rose-600">*</span></label>
+          <select required name="property" id="property" class="w-full rounded-xl border-gray-300 focus:ring-indigo-500 focus:border-indigo-500">
+            <option value="">Select Property</option>
+          </select>
+          <p class="text-xs text-rose-600 mt-1 hidden" id="propReq">Required Field</p>
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1">Units</label>
+          <input name="unit" placeholder="Select Units" class="w-full rounded-xl border-gray-300 focus:ring-indigo-500 focus:border-indigo-500" />
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium mb-2">Category <span class="text-rose-600">*</span></label>
+        <div class="grid grid-cols-2 md:grid-cols-7 gap-3" id="categoryGrid"></div>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium mb-1">Description <span class="text-rose-600">*</span></label>
+        <textarea required name="description" rows="4" class="w-full rounded-xl border-gray-300 focus:ring-indigo-500 focus:border-indigo-500" placeholder="Enter Description"></textarea>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div>
+          <label class="block text-sm font-medium mb-1">Requested By <span class="text-rose-600">*</span></label>
+          <select required name="requester" id="requester" class="w-full rounded-xl border-gray-300 focus:ring-indigo-500 focus:border-indigo-500">
+            <option value="">Select requester</option>
+          </select>
+        </div>
+        <div class="flex items-center gap-3 mt-6">
+          <label class="inline-flex items-center gap-2 text-sm"><input type="checkbox" name="notifyTenant" class="rounded"> Notify Tenant</label>
+          <label class="inline-flex items-center gap-2 text-sm"><input type="checkbox" name="urgent" class="rounded"> Urgent</label>
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium mb-2">Upload Photos, Videos, and Documents</label>
+        <div id="dropzone" class="border-2 border-dashed rounded-2xl p-6 text-center">
+          <p class="font-medium">Drag & Drop</p>
+          <p class="text-sm text-gray-500">or <span class="text-indigo-600 underline cursor-pointer" id="browseLink">browse</span> photos</p>
+          <p class="text-xs text-gray-400 mt-2">File formats: .jpg .jpeg .jiff .bmp .png .pdf .3gp .mp4 .m4v .mpeg .mov .webm (max 20MB each)</p>
+          <input type="file" id="fileInput" multiple class="hidden" />
+        </div>
+        <ul id="fileList" class="mt-3 text-sm space-y-1"></ul>
+      </div>
+
+      <div class="flex justify-end gap-3">
+        <a href="/" class="px-4 py-2 rounded-xl border">Cancel</a>
+        <button class="px-4 py-2 rounded-xl bg-indigo-600 text-white" type="submit">Create</button>
+      </div>
+
+      <p id="status" class="text-sm"></p>
+    </form>
+  </div>
+</body>
+</html>
